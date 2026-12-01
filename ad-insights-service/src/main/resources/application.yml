@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: ad-insights-service
+
+# Health only. Probes for Kubernetes: /actuator/health/liveness and /actuator/health/readiness
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+adinsights:
+  demo-data: true
+  max-query-range: 400d
+  # Demo tenants only. We store the SHA-256 of the API key, never the key.
+  # acme-retail  -> key "acme-demo-key"
+  # globo-mart   -> key "globo-demo-key"
+  tenants:
+    - id: acme-retail
+      api-key-sha256: 8676d15d94dabdd1283e6c407e2bb08a7b5c13b4e3667d4795c17172e080a3d4
+    - id: globo-mart
+      api-key-sha256: a4edf32e24350c271af6bdc6b2fd0e4d8eebb71e429969cf0b4a5d77a5a8c527
